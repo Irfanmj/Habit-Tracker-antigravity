@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="greeting">
+                <h1 id="greeting-text">Good morning,</h1>
+                <p>Here's your focus for today.</p>
+            </div>
+            <button id="add-habit-btn" class="icon-btn" aria-label="Add Habit">
+                <ion-icon name="add-outline"></ion-icon>
+            </button>
+        </header>
+
+        <!-- Stats Overview -->
+        <section class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-value" id="stats-total-completed">0</div>
+                <div class="stat-label">Completions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stats-best-streak">0</div>
+                <div class="stat-label">Best Streak</div>
+            </div>
+        </section>
+
+        <!-- Main Content (Today's Habits) -->
+        <main class="main-content">
+            <div class="section-header">
+                <h2>Today's Habits</h2>
+                <span class="date-badge" id="current-date"></span>
+            </div>
+            
+            <div id="habits-list" class="habits-list">
+                <!-- Habits will be injected here via JS -->
+                <div class="empty-state" id="empty-state">
+                    <ion-icon name="leaf-outline"></ion-icon>
+                    <p>No habits due today.<br>Take a break or add a new one.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 32px;">
+                <h2>All Habits</h2>
+            </div>
+            <div id="all-habits-list" class="habits-list grid-list">
+                <!-- All Habits will be injected here via JS -->
+            </div>
+        </main>
+
+        <!-- Navigation Bar -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <ion-icon name="home"></ion-icon>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item">
+                <ion-icon name="bar-chart-outline"></ion-icon>
+                <span>Stats</span>
+            </a>
+            <a href="#" class="nav-item">
+                <ion-icon name="person-outline"></ion-icon>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Habit Modal -->
+    <div class="modal" id="add-habit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Habit</h3>
+                <button class="close-btn" id="close-modal-btn"><ion-icon name="close-outline"></ion-icon></button>
+            </div>
+            <form id="add-habit-form">
+                <div class="form-group">
+                    <label for="habit-name">Name</label>
+                    <input type="text" id="habit-name" placeholder="e.g. Read 10 pages" required>
+                </div>
+                <div class="form-group">
+                    <label for="habit-desc">Description (Optional)</label>
+                    <input type="text" id="habit-desc" placeholder="Details or motivation">
+                </div>
+                <div class="form-group">
+                    <label>Frequency</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="frequency" value="daily" checked>
+                            <span>Daily</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="frequency" value="weekly">
+                            <span>Weekly</span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Create Habit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

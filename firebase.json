@@ -1,0 +1,12 @@
+{
+  "auth": {
+    "providers": {
+      "anonymous": false,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Habit Tracker App",
+        "supportEmail": "admin@habittracker.example.com"
+      }
+    }
+  }
+}
